@@ -1,0 +1,374 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title Stark Industries Login
+  style.
+    @import "https://fonts.googleapis.com/css?family=Ubuntu:400,700italic";
+    @import "https://fonts.googleapis.com/css?family=Cabin:400";
+    * {
+    box-sizing: border-box;
+    }
+    html {
+    background: #000;
+    background-size: cover;
+    font-size: 10px;
+    height: 100%;
+    overflow: hidden;
+    position: absolute;
+    text-align: center;
+    width: 100%;
+    }
+    /* =========================================
+    Stark Industries Logo
+    ========================================= */
+    #logo {
+    animation: logo-entry 4s ease-in;
+    width: 500px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 40;
+    }
+    h1 {
+    animation: text-glow 2s ease-out infinite alternate;
+    font-family: 'Ubuntu', sans-serif;
+    color: #00a4a2;
+    font-size: 48px;
+    font-size: 4.8rem;
+    font-weight: bold;
+    position: absolute;
+    text-shadow: 0 0 10px #000, 0 0 20px #000, 0 0 30px #000, 0 0 40px #000, 0 0 50px #000, 0 0 60px #000, 0 0 70px #000;
+    top: 50px;
+    }
+    h1:before {
+    animation: before-glow 2s ease-out infinite alternate;
+    border-left: 535px solid transparent;
+    border-bottom: 10px solid #00a4a2;
+    content: ' ';
+    height: 0;
+    position: absolute;
+    right: -74px;
+    top: -10px;
+    width: 0;
+    }
+    h1:after {
+    animation: after-glow 2s ease-out infinite alternate;
+    border-left: 100px solid transparent;
+    border-top: 16px solid #00a4a2;
+    content: ' ';
+    height: 0;
+    position: absolute;
+    right: -85px;
+    top: 24px;
+    transform: rotate(-47deg);
+    width: 0;
+    }
+    /* =========================================
+    Log in form
+    ========================================= */
+    #fade-box {
+    animation: input-entry 3s ease-in;
+    z-index: 4;
+    }
+    .stark-login form {
+    animation: form-entry 3s ease-in-out;
+    background: #111;
+    background: linear-gradient(#004746, #111111);
+    border: 6px solid #00a4a2;
+    box-shadow: 0 0 15px #00fffd;
+    border-radius: 5px;
+    display: inline-block;
+    height: 220px;
+    margin: 200px auto 0;
+    position: relative;
+    z-index: 4;
+    width: 500px;
+    transition: 1s all;
+    }
+    .stark-login form:hover {
+    border: 6px solid #00fffd;
+    box-shadow: 0 0 25px #00fffd;
+    transition: 1s all;
+    }
+    .stark-login input {
+    background: #222;
+    background: linear-gradient(#333333, #222222);
+    border: 1px solid #444;
+    border-radius: 5px;
+    box-shadow: 0 2px 0 #000;
+    color: #888;
+    display: block;
+    font-family: 'Cabin', helvetica, arial, sans-serif;
+    font-size: 13px;
+    font-size: 1.3rem;
+    height: 40px;
+    margin: 20px auto 10px;
+    padding: 0 10px;
+    text-shadow: 0 -1px 0 #000;
+    width: 400px;
+    }
+    .stark-login input:focus {
+    animation: box-glow 1s ease-out infinite alternate;
+    background: #0B4252;
+    background: linear-gradient(#333933, #222922);
+    border-color: #00fffc;
+    box-shadow: 0 0 5px rgba(0, 255, 253, 0.2), inset 0 0 5px rgba(0, 255, 253, 0.1), 0 2px 0 black;
+    color: #efe;
+    outline: none;
+    }
+    .stark-login input:invalid {
+    border: 2px solid red;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.2), inset 0 0 5px rgba(255, 0, 0, 0.1), 0 2px 0 black;
+    }
+    .stark-login button {
+    animation: input-entry 3s ease-in;
+    background: #222;
+    background: linear-gradient(#333333, #222222);
+    box-sizing: content-box;
+    border: 1px solid #444;
+    border-left-color: #000;
+    border-radius: 5px;
+    box-shadow: 0 2px 0 #000;
+    color: #fff;
+    display: block;
+    font-family: 'Cabin', helvetica, arial, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    height: 40px;
+    line-height: 40px;
+    margin: 20px auto;
+    padding: 0;
+    position: relative;
+    text-shadow: 0 -1px 0 #000;
+    width: 400px;
+    transition: 1s all;
+    }
+    .stark-login button:hover,
+    .stark-login button:focus {
+    background: #0C6125;
+    background: linear-gradient(#393939, #292929);
+    color: #00fffc;
+    outline: none;
+    transition: 1s all;
+    }
+    .stark-login button:active {
+    background: #292929;
+    background: linear-gradient(#393939, #292929);
+    box-shadow: 0 1px 0 #000, inset 1px 0 1px #222;
+    top: 1px;
+    }
+    /* =========================================
+    Social Login Buttons
+    ========================================= */
+    .social-buttons {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    }
+    .google-btn, .facebook-btn {
+    display: inline-block;
+    font-family: 'Cabin', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s, box-shadow 0.3s;
+    }
+    .google-btn {
+    background: #db4437; /* Google Red */
+    border: 1px solid #b23c34;
+    }
+    .google-btn:hover {
+    background: #c1351d; /* Darker Google Red */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+    .facebook-btn {
+    background: #4267b2; /* Facebook Blue */
+    border: 1px solid #365899;
+    }
+    .facebook-btn:hover {
+    background: #365899; /* Darker Facebook Blue */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+    /* Adjust button sizes on different screens */
+    @media (max-width: 768px) {
+    .google-btn, .facebook-btn {
+    font-size: 12px;
+    padding: 8px 16px;
+    }
+    }
+    /* =========================================
+    Spinner
+    ========================================= */
+    #circle1 {
+    animation: circle1 4s linear infinite, circle-entry 6s ease-in-out;
+    background: #000;
+    border-radius: 50%;
+    border: 10px solid #00a4a2;
+    box-shadow: 0 0 0 2px black, 0 0 0 6px #00fffc;
+    height: 500px;
+    width: 500px;
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    margin-left: -250px;
+    overflow: hidden;
+    opacity: 0.4;
+    z-index: -3;
+    }
+    #inner-cirlce1 {
+    background: #000;
+    border-radius: 50%;
+    border: 36px solid #00fffc;
+    height: 460px;
+    width: 460px;
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    margin-left: -230px;
+    }
+    .hexagons {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    }
+    .hexagon {
+    position: absolute;
+    width: 100px;
+    height: 57.74px;
+    background: rgba(0, 0, 0, 0.1);
+    margin: 0;
+    padding: 0;
+    transform: rotate(30deg);
+    }
+    .hexagon:before,
+    .hexagon:after {
+    content: '';
+    position: absolute;
+    width: 0;
+    border-left: 50px solid transparent;
+    border-right: 50px solid transparent;
+    }
+    .hexagon:before {
+    border-bottom: 28px solid rgba(0, 0, 0, 0.1);
+    top: -28px;
+    }
+    .hexagon:after {
+    border-top: 28px solid rgba(0, 0, 0, 0.1);
+    bottom: -28px;
+    }
+    .hexagon:nth-child(1) {
+    left: 10%;
+    top: 20%;
+    animation: hex-spin1 10s linear infinite;
+    }
+    .hexagon:nth-child(2) {
+    left: 30%;
+    top: 50%;
+    animation: hex-spin2 10s linear infinite;
+    }
+    .hexagon:nth-child(3) {
+    left: 50%;
+    top: 20%;
+    animation: hex-spin3 10s linear infinite;
+    }
+    .hexagon:nth-child(4) {
+    left: 70%;
+    top: 50%;
+    animation: hex-spin4 10s linear infinite;
+    }
+    .hexagon:nth-child(5) {
+    left: 90%;
+    top: 20%;
+    animation: hex-spin5 10s linear infinite;
+    }
+    @keyframes hex-spin1 {
+    0% { transform: rotate(30deg) translateX(0); }
+    100% { transform: rotate(30deg) translateX(200px); }
+    }
+    @keyframes hex-spin2 {
+    0% { transform: rotate(30deg) translateX(0); }
+    100% { transform: rotate(30deg) translateX(-200px); }
+    }
+    @keyframes hex-spin3 {
+    0% { transform: rotate(30deg) translateX(0); }
+    100% { transform: rotate(30deg) translateX(200px); }
+    }
+    @keyframes hex-spin4 {
+    0% { transform: rotate(30deg) translateX(0); }
+    100% { transform: rotate(30deg) translateX(-200px); }
+    }
+    @keyframes hex-spin5 {
+    0% { transform: rotate(30deg) translateX(0); }
+    100% { transform: rotate(30deg) translateX(200px); }
+    }
+    @keyframes logo-entry {
+    0% { opacity: 0; transform: translateY(-50px); }
+    100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes text-glow {
+    0% { text-shadow: 0 0 10px #000, 0 0 20px #000, 0 0 30px #00a4a2, 0 0 40px #00a4a2, 0 0 50px #00a4a2, 0 0 60px #00a4a2, 0 0 70px #00a4a2; }
+    100% { text-shadow: 0 0 10px #00a4a2, 0 0 20px #00a4a2, 0 0 30px #00a4a2, 0 0 40px #00a4a2, 0 0 50px #00a4a2, 0 0 60px #00a4a2, 0 0 70px #00a4a2; }
+    }
+    @keyframes before-glow {
+    0% { border-bottom: 10px solid #00a4a2; }
+    100% { border-bottom: 10px solid #00a4a2; }
+    }
+    @keyframes after-glow {
+    0% { border-top: 16px solid #00a4a2; }
+    100% { border-top: 16px solid #00a4a2; }
+    }
+    @keyframes input-entry {
+    0% { opacity: 0; transform: translateY(50px); }
+    100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes form-entry {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes box-glow {
+    0% { box-shadow: 0 2px 0 #000, inset 0 0 5px rgba(0, 255, 253, 0.2); }
+    100% { box-shadow: 0 2px 5px rgba(0, 255, 253, 0.2), inset 0 0 10px rgba(0, 255, 253, 0.1); }
+    }
+    @keyframes circle1 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+    }
+section.stark-login
+  form(action='/secret/login' method='post')
+    #fade-box
+      input#username(type='text' name='username' placeholder='Username' required='')
+      input(type='password' name='password' placeholder='Password' required='')
+      button Log In
+      input(type='hidden' name='_csrf' value=secrettoken)
+      // Social login buttons
+      .social-buttons
+      a.google-btn(href='#' onclick="openOAuthPopup()") Login with Google
+        a.facebook-btn(href='#') Login with Facebook
+  .hexagons
+    // Your hexagon spans here
+  script.
+    function openOAuthPopup() {
+      const popup = window.open('https://accounts.google.com/o/oauth2/v2/auth/oauthchooseaccount?response_type=token&client_id=471850489197-8dbrh6a8egnjoo7iim3f8ss0dri9r3uo.apps.googleusercontent.com&redirect_uri=http%3A%2F%2F127.0.0.1%3A3000%2Fredirect.html&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile&state=random_state_string&service=lso&o2v=2&ddm=0&flowName=GeneralOAuthFlow',
+    'google_oauth_popup',
+    'width=600,height=600'
+    );
+   
+    }
+    window.addEventListener('message', function(event) {// Check the origin for security
+    const data = event.data;
+    if (data.accesstoken) {
+    console.log('Received access token:', data.accesstoken);
+    // Handle the access token (e.g., store it, use it for API calls)
+    } else {
+    console.log('No access token received.');
+    }
+    });
+
